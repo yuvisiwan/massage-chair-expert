@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Massage Chair Expert static site
 
 Static HTML, CSS and JavaScript for a Render Static Site. No server runtime or database. Replace bracketed placeholders with verified business details before launch.
@@ -38,3 +39,7 @@ In GA4 Admin → Events, mark `generate_lead` and `click_to_call` as key events 
 ## Content and limits
 
 Only the supplied “15 years” statement is used as a company statistic. Other business figures, product specifications, reviews and prices remain placeholders. Blog entries are starter skeletons. Privacy and legal pages need business-specific review. Image assets should be optimized to keep each page under 1.5 MB. The form currently has no Zoho field IDs or CAPTCHA because none were supplied.
+=======
+# massage-chair-expert
+Massage chair
+>>>>>>> de03d26629f2941136a8cf736d946fecec46fda3
