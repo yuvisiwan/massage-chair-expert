@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: massage-chair-expert
+    runtime: static
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: ./dist
+    routes:
+      - type: redirect
+        source: http://www.[YOUR-DOMAIN]/*
+        destination: https://[YOUR-DOMAIN]/$1
+        status: 301
+      - type: rewrite
+        source: /*
+        destination: /404.html
+        status: 404
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=300
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
