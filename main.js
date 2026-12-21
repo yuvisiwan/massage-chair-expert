@@ -1,2 +1,16 @@
-const items=[['Comfort','Everyday relief','30 airbags · 2D massage · Zero gravity · Heating','/comfort/'],['Premium','Deeper, smarter relief','Model and specifications coming soon','/premium/'],['Luxury','The full spa, at home','Model and specifications coming soon','/luxury/']];const range=document.querySelector('.range .grid');if(range)range.innerHTML=items.map((x,i)=>'<article><span>0'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p>'+x[2]+'</p><a class="textlink" href="'+x[3]+'" data-track="select_item" data-chair="'+x[0]+'">Explore chair →</a></article>').join('');document.querySelector('#year')?.replaceChildren(String(new Date().getFullYear()));
-const cfg=window.SITE_CONFIG, consent=localStorage.getItem('analytics-consent');if(consent===null)document.querySelector('#cookie').hidden=false;function gtag(){window.dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[];if(cfg.ga4Id&&!cfg.ga4Id.includes('X')){gtag('consent','default',{analytics_storage:consent==='yes'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});let s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id='+cfg.ga4Id;s.async=true;document.head.append(s);gtag('js',new Date);gtag('config',cfg.ga4Id)}document.querySelector('#accept').onclick=()=>{localStorage.setItem('analytics-consent','yes');gtag('consent','update',{analytics_storage:'granted'});document.querySelector('#cookie').hidden=true};document.querySelector('#decline').onclick=()=>{localStorage.setItem('analytics-consent','no');document.querySelector('#cookie').hidden=true};document.addEventListener('click',e=>{let a=e.target.closest('[data-track]');if(a&&consent==='yes')gtag('event',a.dataset.track==='call'?'click_to_call':'click_whatsapp',{page_location:location.href,button_location:a.dataset.location||'link'})});
+const cfg=window.SITE_CONFIG||{};
+window.dataLayer=window.dataLayer||[];
+function gtag(){window.dataLayer.push(arguments)}
+const consent=localStorage.getItem('analytics-consent');
+const cookie=document.querySelector('#cookie');
+if(cookie&&consent===null)cookie.hidden=false;
+gtag('consent','default',{analytics_storage:consent==='yes'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+if(cfg.ga4Id&&!cfg.ga4Id.includes('X')){
+  const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+cfg.ga4Id;document.head.append(tag);
+  gtag('js',new Date());gtag('config',cfg.ga4Id);
+}
+const accept=document.querySelector('#accept'),decline=document.querySelector('#decline');
+if(accept)accept.addEventListener('click',()=>{localStorage.setItem('analytics-consent','yes');gtag('consent','update',{analytics_storage:'granted'});if(cookie)cookie.hidden=true});
+if(decline)decline.addEventListener('click',()=>{localStorage.setItem('analytics-consent','no');if(cookie)cookie.hidden=true});
+document.querySelectorAll('[data-track="call"]').forEach(a=>a.addEventListener('click',()=>{if(localStorage.getItem('analytics-consent')==='yes')gtag('event','click_to_call',{page_location:location.href,button_location:a.dataset.location||'link'})}));
+document.querySelectorAll('[data-track="whatsapp"]').forEach(a=>a.addEventListener('click',()=>{if(localStorage.getItem('analytics-consent')==='yes')gtag('event','click_whatsapp',{page_location:location.href,button_location:a.dataset.location||'link'})}));
