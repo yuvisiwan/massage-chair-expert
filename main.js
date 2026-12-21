@@ -5,9 +5,8 @@ const consent=localStorage.getItem('analytics-consent');
 const cookie=document.querySelector('#cookie');
 if(cookie&&consent===null)cookie.hidden=false;
 gtag('consent','default',{analytics_storage:consent==='yes'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-if(cfg.ga4Id&&!cfg.ga4Id.includes('X')){
-  const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+cfg.ga4Id;document.head.append(tag);
-  gtag('js',new Date());gtag('config',cfg.ga4Id);
+if(cfg.gtmId&&cfg.gtmId.startsWith('GTM-')){
+  const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(cfg.gtmId);document.head.append(tag);
 }
 const accept=document.querySelector('#accept'),decline=document.querySelector('#decline');
 if(accept)accept.addEventListener('click',()=>{localStorage.setItem('analytics-consent','yes');gtag('consent','update',{analytics_storage:'granted'});if(cookie)cookie.hidden=true});
