@@ -6,3 +6,4 @@ header{background:var(--cream)}
 @media(min-width:721px){.hero h1{font-size:clamp(3.25rem,5vw,5rem);max-width:680px;letter-spacing:-.025em}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw}.hero>div:first-child{max-width:720px}.hero-photo img{max-height:620px}}
 .cookie[hidden]{display:none!important}
 @media(max-width:720px){header .brand{display:block;width:100%;text-align:center}header nav{order:3}}
+@media(max-width:720px){.hero{display:flex;flex-direction:column}.hero-photo{order:-1;width:100%}.hero-photo img{width:100%;height:auto;max-height:280px;object-fit:contain}}
