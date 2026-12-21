@@ -5,3 +5,4 @@ header{background:var(--cream)}
 @media(max-width:720px){.hero .textlink{display:block;width:100%;margin:12px 0 0;padding:13px 20px;text-align:center;border:1px solid var(--gold);color:var(--ink);text-decoration:none}.hero .textlink:hover,.hero .textlink:focus-visible{background:var(--cream)}}
 @media(min-width:721px){.hero h1{font-size:clamp(3.25rem,5vw,5rem);max-width:680px;letter-spacing:-.025em}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw}.hero>div:first-child{max-width:720px}.hero-photo img{max-height:620px}}
 .cookie[hidden]{display:none!important}
+@media(max-width:720px){header .brand{display:block;width:100%;text-align:center}header nav{order:3}}
