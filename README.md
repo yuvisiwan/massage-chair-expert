@@ -1,45 +1,22 @@
-<<<<<<< HEAD
-# Massage Chair Expert static site
+# Massage Chair Expert
 
-Static HTML, CSS and JavaScript for a Render Static Site. No server runtime or database. Replace bracketed placeholders with verified business details before launch.
+Static HTML, CSS and JavaScript site published by Render from the `main` branch. Run `npm run build` to generate `dist/`.
+
+## Hourly blog publishing
+
+GitHub Actions runs `.github/workflows/hourly-blog-publish.yml` at 17 minutes past each hour (UTC). It publishes the first item in `content/blog-queue.json`, creates its article page, adds a card to the blog index, updates the sitemap and pushes the change to `main`. Render redeploys when it receives the push. The schedule is intentionally offset from the top of the hour because GitHub notes that scheduled workflows can be delayed during high load at :00.
+
+To add more posts, append an article object to the end of `content/blog-queue.json`. Each object needs a unique lowercase `slug`, `title`, search-friendly `description`, `category`, `intro`, at least three `sections` with `heading` and `body`, and `faqs` with `question` and `answer`. Keep claims specific to verified products and business details; avoid medical promises, unsupported specifications, invented prices or fabricated customer experiences. Queue items are published in file order. A manual run is available from GitHub Actions → **Hourly blog publishing** → **Run workflow**.
+
+The queue contains 38 drafts after the first guide is published. After the queue is empty, scheduled runs safely make no changes until more articles are added. Review article accuracy and value before adding each item; publishing frequency alone does not guarantee rankings.
 
 ## Local build
 
-Requirements: Node.js and npm. Run `npm install`, then `npm run build`. The output is `dist/`. Render Blueprint uses build command `npm install && npm run build` and publish directory `dist`.
+Requirements: Node.js and npm. Run `npm install`, then `npm run build`. Render Blueprint uses build command `npm install && npm run build` and publish directory `dist`.
 
-## Publish with GitHub and Render
+## Configuration and launch notes
 
-1. Create a GitHub repository and push this project (`git init`, `git add .`, `git commit -m "Build static site"`, then add the repository remote and push).
-2. In Render, choose **New → Blueprint**, connect the repository, and review `render.yaml`. Alternatively create a **Static Site** and set the build command to `npm install && npm run build` and publish directory to `dist`.
-3. After deploy, open the Render URL and verify pages, form configuration and redirects. Add the custom domain in Render settings, then follow Render’s DNS instructions at your registrar and enable HTTPS.
-4. Replace `[YOUR-DOMAIN]` consistently in canonical metadata, sitemap, robots, render routes and Zoho return URL.
-
-## Configuration and launch checklist
-
-- Edit `config.js` for GA4 Measurement ID, phone, WhatsApp, email, city, hours and Zoho action URL. These are public values; never place secrets there.
-- Add the exact Zoho-generated hidden fields and field IDs to `book-demo/index.html`, including CRM Web-to-Lead action URL, return URL, captcha markup and custom field mappings. The current form is a marked scaffold; it will not submit to Zoho until configured. Test that submission redirects to `/thank-you/`.
-- Add real models, specs, prices, warranty, showroom details and approved testimonials. Add licensed WebP/AVIF photos with responsive sizes and meaningful alt text. The current photography elements are placeholders.
-- Add consent-aware GA4 ID and test with DebugView/Realtime. This implementation only emits click tracking and consent; complete recommended events and attribution after setting the real ID and test. Do not send personal data to GA4.
-- Check mobile layout, keyboard access, 404 page, domain redirects, sitemap, analytics consent behavior and Lighthouse mobile scores before launch.
-
-## GA4 tracking plan
-
-| Event | Parameters | Setup status |
-| --- | --- | --- |
-| `generate_lead` | chair, traffic source | Add to form submit and confirmed thank-you page after Zoho setup |
-| `click_to_call` | page_location, button_location, chair, traffic source | Click handler scaffold included |
-| `click_whatsapp` | page_location, button_location, chair, traffic source | Click handler scaffold included |
-| `view_item` | chair, traffic source | Add on each chair page |
-| `select_item` | chair, traffic source | Add to chair card links |
-| `scroll` | percent_scrolled (50 or 90), page_location, traffic source | Add scroll listener |
-| `click` (outbound) | link_url, page_location, traffic source | Add outbound link listener |
-
-In GA4 Admin → Events, mark `generate_lead` and `click_to_call` as key events after they arrive. Consent defaults deny analytics and advertising storage until acceptance. No GTM or advertising pixel is installed.
-
-## Content and limits
-
-Only the supplied “15 years” statement is used as a company statistic. Other business figures, product specifications, reviews and prices remain placeholders. Blog entries are starter skeletons. Privacy and legal pages need business-specific review. Image assets should be optimized to keep each page under 1.5 MB. The form currently has no Zoho field IDs or CAPTCHA because none were supplied.
-=======
-# massage-chair-expert
-Massage chair
->>>>>>> de03d26629f2941136a8cf736d946fecec46fda3
+- Edit `config.js` for public contact details and the GA4 Measurement ID. Never put secrets in client-side files.
+- Connect the `main` branch to Render with auto-deploy enabled. Git pushes then trigger a fresh build and deployment.
+- Keep model specifications, prices, warranty, service coverage, legal claims and offers accurate and approved before publishing.
+- Privacy and legal pages should receive business-specific review.
