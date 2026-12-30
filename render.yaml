@@ -5,10 +5,6 @@ services:
     buildCommand: "npm install && npm run build"
     staticPublishPath: ./dist
     routes:
-      - type: redirect
-        source: http://www.[YOUR-DOMAIN]/*
-        destination: https://[YOUR-DOMAIN]/$1
-        status: 301
       - type: rewrite
         source: /*
         destination: /404.html
