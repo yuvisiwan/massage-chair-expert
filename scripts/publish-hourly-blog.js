@@ -5,7 +5,7 @@ const queuePath = path.join(__dirname, '..', 'content', 'blog-queue.json');
 const blogRoot = path.join(__dirname, '..', 'blog');
 const indexPath = path.join(blogRoot, 'index.html');
 const sitemapPath = path.join(__dirname, '..', 'sitemap.xml');
-const siteUrl = 'https://massagechairexpert.life';
+const siteUrl = 'https://www.massagechairexpert.life';
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({

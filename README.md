@@ -14,7 +14,7 @@ The queue contains 38 drafts after the first guide is published. At one per hour
 
 The site publishes `robots.txt` and `sitemap.xml`. Each scheduled article also sends its changed URL to IndexNow using the public verification file `indexnow-key.txt`; participating engines decide whether and when to crawl or index it. IndexNow does not submit URLs to Google.
 
-To give Google the sitemap, add `massagechairexpert.life` as a **Domain property** in Google Search Console, verify it with the TXT record Google provides in your domain DNS, then submit `https://massagechairexpert.life/sitemap.xml` in Search Console → **Sitemaps**. After verification, inspect the homepage and the Comfort, Premium, Luxury and first blog URLs with **URL inspection** and request indexing where offered. Bing Webmaster Tools can import a verified Search Console property; review its sitemap and URL inspection reports there as well. These owner-account steps cannot be completed from this repository.
+To give Google the sitemap, add `massagechairexpert.life` as a **Domain property** in Google Search Console, verify it with the TXT record Google provides in your domain DNS, then submit `https://www.massagechairexpert.life/sitemap.xml` in Search Console → **Sitemaps**. After verification, inspect the homepage and the Comfort, Premium, Luxury and first blog URLs with **URL inspection** and request indexing where offered. Bing Webmaster Tools can import a verified Search Console property; review its sitemap and URL inspection reports there as well. These owner-account steps cannot be completed from this repository.
 
 ## Local build
 
