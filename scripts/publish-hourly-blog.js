@@ -35,6 +35,10 @@ function articleHtml(post, url) {
   const title = escapeHtml(post.title);
   const description = escapeHtml(post.description);
   const category = escapeHtml(post.category);
+  const publishedAt = new Date().toISOString();
+  const publishedLabel = new Intl.DateTimeFormat('en-IN', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'
+  }).format(new Date(publishedAt));
   const sections = post.sections.map((section) => {
     if (!section.heading || !section.body) throw new Error(`Incomplete section in ${post.slug}.`);
     return `<h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.body)}</p>`;
@@ -49,11 +53,14 @@ function articleHtml(post, url) {
     headline: post.title,
     description: post.description,
     mainEntityOfPage: url,
+    datePublished: publishedAt,
+    dateModified: publishedAt,
+    author: { '@type': 'Organization', name: 'Massage Chair Expert', url: `${siteUrl}/` },
     publisher: { '@type': 'Organization', name: 'Massage Chair Expert', url: `${siteUrl}/` },
     inLanguage: 'en-IN'
   };
 
-  return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Massage Chair Expert</title><meta name="description" content="${description}"><link rel="canonical" href="${url}"><link rel="stylesheet" href="/styles.css"><link rel="icon" type="image/svg+xml" href="/public/favicon.svg"><meta property="og:type" content="article"><meta property="og:url" content="${url}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta name="twitter:card" content="summary"><script type="application/ld+json">${JSON.stringify(structuredData)}</script></head><body><div class="new-year-banner"><span class="sale-spark" aria-hidden="true">✦</span><span><strong>NEW YEAR SALE</strong> &nbsp; Up to 40% off selected massage chairs</span><a href="/new-year-sale/">Explore the offer →</a></div><header><a class="brand" href="/">MASSAGE CHAIR <b>EXPERT</b></a><nav><a href="/#chairs">Chairs</a><a href="/blog/">Blog</a><a href="/compare/">Compare</a><a href="/about/">Our story</a><a href="/contact/">Contact</a></nav></header><main><article class="moments"><p class="eyebrow">${category}</p><h1>${title}</h1><p>${escapeHtml(post.intro)}</p>${sections}<h2>Frequently asked questions</h2>${faqs}<p class="disclaimer">Massage chairs are relaxation products, not medical devices. Follow the exact model’s user manual and consult a qualified healthcare professional about personal health concerns.</p><p><a class="button" href="/book-demo/">Request a free consultation</a> <a class="textlink" href="/compare/">Compare massage chairs →</a></p></article></main><footer><a href="/blog/">All massage chair guides</a> · <a href="/contact/">Contact</a> · <a href="/warranty/">Warranty and returns</a></footer><script src="/config.js"></script><script src="/main.js" defer></script></body></html>`;
+  return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Massage Chair Expert</title><meta name="description" content="${description}"><link rel="canonical" href="${url}"><link rel="stylesheet" href="/styles.css"><link rel="icon" type="image/svg+xml" href="/public/favicon.svg"><meta property="og:type" content="article"><meta property="og:url" content="${url}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta name="twitter:card" content="summary"><script type="application/ld+json">${JSON.stringify(structuredData)}</script></head><body><div class="new-year-banner"><span class="sale-spark" aria-hidden="true">✦</span><span><strong>NEW YEAR SALE</strong> &nbsp; Up to 40% off selected massage chairs</span><a href="/new-year-sale/">Explore the offer →</a></div><header><a class="brand" href="/">MASSAGE CHAIR <b>EXPERT</b></a><nav><a href="/#chairs">Chairs</a><a href="/blog/">Blog</a><a href="/compare/">Compare</a><a href="/about/">Our story</a><a href="/contact/">Contact</a></nav></header><main><article class="moments"><p class="eyebrow">${category}</p><h1>${title}</h1><p class="article-meta">By Massage Chair Expert · Published ${escapeHtml(publishedLabel)}</p><p>${escapeHtml(post.intro)}</p>${sections}<h2>Frequently asked questions</h2>${faqs}<p class="disclaimer">Massage chairs are relaxation products, not medical devices. Follow the exact model’s user manual and consult a qualified healthcare professional about personal health concerns.</p><p><a class="button" href="/book-demo/">Request a free consultation</a> <a class="textlink" href="/compare/">Compare massage chairs →</a></p></article></main><footer><a href="/blog/">All massage chair guides</a> · <a href="/contact/">Contact</a> · <a href="/warranty/">Warranty and returns</a></footer><script src="/config.js"></script><script src="/main.js" defer></script></body></html>`;
 }
 
 const queue = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
@@ -96,3 +103,6 @@ sitemap = sitemap.replace('</urlset>', `<url><loc>${articleUrl}</loc></url></url
 fs.writeFileSync(sitemapPath, sitemap);
 fs.writeFileSync(queuePath, `${JSON.stringify(queue, null, 2)}\n`);
 console.log(`Published ${post.slug}; ${queue.length} queued articles remain.`);
+if (process.env.GITHUB_OUTPUT) {
+  fs.appendFileSync(process.env.GITHUB_OUTPUT, `slug=${post.slug}\n`);
+}
