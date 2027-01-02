@@ -1,40 +1,5 @@
 [
   {
-    "slug": "massage-chair-inspection-delivery-day",
-    "title": "Massage Chair Delivery Day: What to Inspect Before Signing Off",
-    "description": "Use this delivery-day checklist to inspect massage chair packaging, model details, setup, controls and documents.",
-    "category": "Delivery checklist",
-    "intro": "A few checks at delivery can make it easier to spot a mismatch or visible transit damage. Follow the seller’s process and keep photos and documents where the purchase terms allow it.",
-    "sections": [
-      {
-        "heading": "Match the delivered chair to your order",
-        "body": "Check the model and variant on the packaging or product label against your invoice. Confirm the colour, upholstery and accessories that were agreed. If anything is different or damaged, record it and contact the seller through the stated process before accepting a resolution. Do not discard packaging until you understand the seller’s inspection and claim requirements."
-      },
-      {
-        "heading": "Review setup and visible condition",
-        "body": "If installation is included, ask the team to position the chair safely and show the basic controls. Look for visible damage, loose parts or a damaged cable. Do not dismantle the chair or attempt electrical repairs. If a fault or safety issue appears, stop and contact the supplier. Check the manual, stop control and normal power-off process."
-      },
-      {
-        "heading": "Keep the paperwork together",
-        "body": "Save the invoice, warranty document, delivery record, user manual and support contact. Ask the team to note any issue on the delivery record and explain the next step. Verify how to raise a service request and what evidence is needed. Return eligibility and timing are governed by the written order terms, so refer to those rather than assumptions."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Should I inspect a massage chair before signing delivery documents?",
-        "answer": "Follow the seller’s delivery process and document visible damage or mismatches promptly using its stated method."
-      },
-      {
-        "question": "What should I do if the chair arrives damaged?",
-        "answer": "Stop setup or use, record the issue and contact the seller promptly under the order’s damage-reporting process."
-      },
-      {
-        "question": "Should I keep the packaging?",
-        "answer": "Check the seller’s return and damage process before disposing of packaging."
-      }
-    ]
-  },
-  {
     "slug": "massage-chair-return-policy-questions",
     "title": "Massage Chair Return Policy: Questions to Ask Before You Order",
     "description": "Understand massage chair return eligibility, deadlines, pickup, condition and refund terms before placing an order.",
